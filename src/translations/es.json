@@ -1,0 +1,79 @@
+{
+  "Common": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "confirm": "¿Seguro?",
+    "loading": "Cargando…",
+    "search": "Buscar",
+    "clear": "Borrar",
+    "back": "Volver",
+    "error": "Algo salió mal. Inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "showMore": "Mostrar {count} más",
+    "showing": "Mostrando {from}–{to} de {total}",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "pagination": "Paginación",
+    "menu": "Menú",
+    "language": "Idioma"
+  },
+  "Landing": {
+    "title": "Comida rica que sobró hoy, a menos de la mitad de precio",
+    "subtitle": "Reserva una bolsa sorpresa en panaderías, cafés y restaurantes de tu zona y búscala al final del día.",
+    "cta": "Ver bolsas cerca de mí",
+    "merchantCta": "¿Tienes un negocio? Regístralo",
+    "zones": "Disponible en Chacao, Altamira y Las Mercedes"
+  },
+  "Explore": {
+    "title": "Explorar",
+    "empty": "Aún no hay bolsas en tu zona: te avisamos.",
+    "comingSoon": "La lista de bolsas llega en la fase 4."
+  },
+  "Auth": {
+    "signIn": "Iniciar sesión",
+    "signUp": "Crear cuenta",
+    "signOut": "Cerrar sesión"
+  },
+  "Merchant": {
+    "consoleTitle": "Panel del comercio",
+    "pending": "Tu comercio está en revisión. Te contactaremos por WhatsApp. Mientras tanto puedes preparar tus tiendas y bolsas.",
+    "suspended": "Tu comercio está suspendido. Escríbenos para más información.",
+    "welcome": "Hola, {name}",
+    "phase1": "Aquí verás tus bolsas de hoy, pagos por verificar y recogidas. Llega en la fase 3.",
+    "onboardingTitle": "Registra tu negocio",
+    "onboardingSoon": "El registro de comercios llega en la fase 3."
+  },
+  "Admin": {
+    "title": "Administración",
+    "phase1": "Métricas, comercios, zonas y tasa llegan en la fase 6."
+  },
+  "Nav": {
+    "groups": { "today": "Hoy", "sell": "Vender", "business": "Negocio", "platform": "Plataforma" },
+    "today": "Hoy",
+    "bags": "Bolsas",
+    "orders": "Pedidos",
+    "payments": "Pagos",
+    "stores": "Tiendas",
+    "earnings": "Ganancias",
+    "team": "Equipo",
+    "settings": "Ajustes",
+    "dashboard": "Métricas",
+    "merchants": "Comercios",
+    "zones": "Zonas",
+    "rate": "Tasa",
+    "disputes": "Disputas",
+    "commissions": "Comisiones",
+    "users": "Usuarios",
+    "audit": "Auditoría",
+    "customerApp": "Ver como cliente"
+  },
+  "Status": {
+    "PENDING_REVIEW": "En revisión",
+    "ACTIVE": "Activo",
+    "SUSPENDED": "Suspendido"
+  },
+  "NotFound": {
+    "title": "No encontramos esta página",
+    "home": "Ir al inicio"
+  }
+}

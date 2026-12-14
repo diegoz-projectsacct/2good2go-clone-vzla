@@ -1,0 +1,15 @@
+import { getRequestConfig } from "next-intl/server";
+import { TZ } from "@/lib/time";
+import { isLocale, routing } from "./routing";
+
+export default getRequestConfig(async ({ requestLocale }) => {
+  const requested = await requestLocale;
+  const locale = isLocale(requested) ? requested : routing.defaultLocale;
+
+  return {
+    locale,
+    timeZone: TZ,
+    now: new Date(),
+    messages: (await import(`../translations/${locale}.json`)).default,
+  };
+});

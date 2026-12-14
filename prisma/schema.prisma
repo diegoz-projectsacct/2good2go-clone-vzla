@@ -1,0 +1,100 @@
+// Phase 1: identity & tenancy only. Phase 2 adds zones, stores, bags, orders… (see PLAN.md §3)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // pooled (app runtime)
+  directUrl = env("DIRECT_URL") // direct (migrations)
+}
+
+// Every signed-in person. Anyone can buy bags; merchant access comes only from Membership.
+model User {
+  id              String       @id @default(uuid())
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  clerkId         String       @unique
+  email           String       @unique
+  name            String?
+  phone           String? // E.164, +58…
+  cedula          String? // V-12345678
+  locale          String       @default("es")
+  imageUrl        String?
+  isPlatformAdmin Boolean      @default(false) // synced from PLATFORM_ADMIN_EMAILS on each visit
+  trustScore      Int          @default(100)
+  blockedAt       DateTime?
+  blockedReason   String?
+  memberships     Membership[]
+}
+
+enum MerchantStatus {
+  PENDING_REVIEW
+  ACTIVE
+  SUSPENDED
+}
+
+enum MerchantRole {
+  OWNER
+  MANAGER
+  STAFF // validates pickups and verifies payments only
+}
+
+// The tenant: one food business (may have several stores).
+model Merchant {
+  id             String         @id @default(uuid())
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  slug           String         @unique // /m/[org]
+  legalName      String
+  tradeName      String
+  rif            String // J-12345678-9
+  contactPhone   String?
+  status         MerchantStatus @default(PENDING_REVIEW)
+  reviewNote     String?
+  approvedAt     DateTime?
+  features       Json? // see src/lib/features.ts; missing keys take their default
+  feePerBagUsd   Decimal        @default(0) @db.Decimal(10, 2)
+  feeWaivedUntil DateTime?
+  logoUrl        String?
+  memberships    Membership[]
+  invitations    Invitation[]
+
+  @@index([status])
+}
+
+model Membership {
+  id         String       @id @default(uuid())
+  createdAt  DateTime     @default(now())
+  role       MerchantRole @default(STAFF)
+  userId     String
+  merchantId String
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  merchant   Merchant     @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, merchantId])
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  REVOKED
+  EXPIRED
+}
+
+model Invitation {
+  id         String           @id @default(uuid())
+  createdAt  DateTime         @default(now())
+  merchantId String
+  email      String
+  role       MerchantRole     @default(STAFF)
+  tokenHash  String           @unique
+  status     InvitationStatus @default(PENDING)
+  expiresAt  DateTime
+  acceptedAt DateTime?
+  merchant   Merchant         @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+
+  @@index([email, status])
+  @@index([merchantId, status])
+}

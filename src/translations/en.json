@@ -1,0 +1,79 @@
+{
+  "Common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Are you sure?",
+    "loading": "Loading…",
+    "search": "Search",
+    "clear": "Clear",
+    "back": "Back",
+    "error": "Something went wrong. Please try again.",
+    "retry": "Try again",
+    "showMore": "Show {count} more",
+    "showing": "Showing {from}–{to} of {total}",
+    "previous": "Previous",
+    "next": "Next",
+    "pagination": "Pagination",
+    "menu": "Menu",
+    "language": "Language"
+  },
+  "Landing": {
+    "title": "Good food left over today, at less than half price",
+    "subtitle": "Reserve a mystery bag from bakeries, cafés and restaurants near you and pick it up at the end of the day.",
+    "cta": "See bags near me",
+    "merchantCta": "Have a business? Sign it up",
+    "zones": "Available in Chacao, Altamira and Las Mercedes"
+  },
+  "Explore": {
+    "title": "Explore",
+    "empty": "No bags in your area yet: we'll let you know.",
+    "comingSoon": "The bag list arrives in phase 4."
+  },
+  "Auth": {
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "signOut": "Sign out"
+  },
+  "Merchant": {
+    "consoleTitle": "Business console",
+    "pending": "Your business is under review. We'll contact you on WhatsApp. Meanwhile you can set up your stores and bags.",
+    "suspended": "Your business is suspended. Write to us for details.",
+    "welcome": "Hi, {name}",
+    "phase1": "Today's bags, payments to verify and pickups will show here. Arrives in phase 3.",
+    "onboardingTitle": "Sign up your business",
+    "onboardingSoon": "Business sign-up arrives in phase 3."
+  },
+  "Admin": {
+    "title": "Admin",
+    "phase1": "Metrics, businesses, zones and the exchange rate arrive in phase 6."
+  },
+  "Nav": {
+    "groups": { "today": "Today", "sell": "Sell", "business": "Business", "platform": "Platform" },
+    "today": "Today",
+    "bags": "Bags",
+    "orders": "Orders",
+    "payments": "Payments",
+    "stores": "Stores",
+    "earnings": "Earnings",
+    "team": "Team",
+    "settings": "Settings",
+    "dashboard": "Metrics",
+    "merchants": "Businesses",
+    "zones": "Zones",
+    "rate": "Rate",
+    "disputes": "Disputes",
+    "commissions": "Commissions",
+    "users": "Users",
+    "audit": "Audit log",
+    "customerApp": "View as customer"
+  },
+  "Status": {
+    "PENDING_REVIEW": "Under review",
+    "ACTIVE": "Active",
+    "SUSPENDED": "Suspended"
+  },
+  "NotFound": {
+    "title": "We couldn't find this page",
+    "home": "Go home"
+  }
+}
