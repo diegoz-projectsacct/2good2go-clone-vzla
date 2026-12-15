@@ -280,5 +280,51 @@
     "pickupsEmpty": "Nadie tiene recogidas pendientes todavía.",
     "seeAll": "Ver todo",
     "demoBanner": "Comercio de demostración: los datos son de ejemplo."
+  },
+  "ComingSoon": {
+    "badge": "Próximamente",
+    "back": "Volver a Hoy",
+    "payments": {
+      "desc": "Revisa y confirma los pagos de tus clientes en un solo lugar.",
+      "f1": "Comprobantes de Pago Móvil y Zelle con referencia y monto",
+      "f2": "Confirma o rechaza un pago con un toque",
+      "f3": "Alertas cuando llega un pago nuevo"
+    },
+    "orders": {
+      "desc": "Todas las reservas de tus bolsas, desde que se pagan hasta que se retiran.",
+      "f1": "Lista de pedidos por día, estado y tienda",
+      "f2": "Valida el retiro con el código o el QR del cliente",
+      "f3": "Historial de pedidos retirados, cancelados y no retirados"
+    },
+    "bags": {
+      "desc": "Crea y programa tus bolsas sorpresa sin complicaciones.",
+      "f1": "Plantillas con precio, valor, foto y horario de retiro",
+      "f2": "Publica la bolsa de hoy o prográmala por días de la semana",
+      "f3": "Ajusta la cantidad disponible en tiempo real"
+    },
+    "stores": {
+      "desc": "Gestiona los locales donde tus clientes retiran sus bolsas.",
+      "f1": "Dirección, zona y ubicación en el mapa",
+      "f2": "Horarios, fotos e instrucciones de retiro",
+      "f3": "Métodos de pago aceptados por tienda"
+    },
+    "earnings": {
+      "desc": "Mira cuánto vendes y cuánta comida salvas cada semana.",
+      "f1": "Ventas en USD y Bs. por día, semana y mes",
+      "f2": "Comisiones y liquidaciones claras",
+      "f3": "Kilos de comida salvados e impacto"
+    },
+    "team": {
+      "desc": "Invita a tu equipo y decide qué puede hacer cada persona.",
+      "f1": "Invitaciones por correo",
+      "f2": "Roles de dueño, gerente y personal",
+      "f3": "Quita accesos cuando alguien deja el negocio"
+    },
+    "settings": {
+      "desc": "Configura los datos de tu negocio y cómo recibes pagos.",
+      "f1": "Datos fiscales y nombre comercial",
+      "f2": "Cuentas de Pago Móvil y Zelle",
+      "f3": "Notificaciones por WhatsApp y correo"
+    }
   }
 }

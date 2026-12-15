@@ -280,5 +280,51 @@
     "pickupsEmpty": "Nobody has a pick-up pending yet.",
     "seeAll": "See all",
     "demoBanner": "Demo business: this is sample data."
+  },
+  "ComingSoon": {
+    "badge": "Coming soon",
+    "back": "Back to Today",
+    "payments": {
+      "desc": "Review and confirm your customers' payments in one place.",
+      "f1": "Pago Móvil and Zelle receipts with reference and amount",
+      "f2": "Confirm or reject a payment in one tap",
+      "f3": "Alerts when a new payment arrives"
+    },
+    "orders": {
+      "desc": "Every reservation for your bags, from payment to pickup.",
+      "f1": "Orders by day, status and store",
+      "f2": "Validate pickup with the customer's code or QR",
+      "f3": "History of collected, cancelled and no-show orders"
+    },
+    "bags": {
+      "desc": "Create and schedule your surprise bags with no hassle.",
+      "f1": "Templates with price, value, photo and pickup window",
+      "f2": "Post today's bag or schedule it by weekday",
+      "f3": "Adjust available quantity in real time"
+    },
+    "stores": {
+      "desc": "Manage the places where customers pick up their bags.",
+      "f1": "Address, zone and map location",
+      "f2": "Opening hours, photos and pickup instructions",
+      "f3": "Accepted payment methods per store"
+    },
+    "earnings": {
+      "desc": "See how much you sell and how much food you save each week.",
+      "f1": "Sales in USD and Bs. by day, week and month",
+      "f2": "Clear commissions and payouts",
+      "f3": "Kilos of food saved and impact"
+    },
+    "team": {
+      "desc": "Invite your team and decide what each person can do.",
+      "f1": "Email invitations",
+      "f2": "Owner, manager and staff roles",
+      "f3": "Remove access when someone leaves"
+    },
+    "settings": {
+      "desc": "Set up your business details and how you get paid.",
+      "f1": "Tax details and trade name",
+      "f2": "Pago Móvil and Zelle accounts",
+      "f3": "WhatsApp and email notifications"
+    }
   }
 }
