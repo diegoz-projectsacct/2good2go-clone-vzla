@@ -1,5 +1,4 @@
-import { isRedirectError } from "next/dist/client/components/redirect";
-import { isNotFoundError } from "next/dist/client/components/not-found";
+import { unstable_rethrow } from "next/navigation";
 import { ZodError } from "zod";
 
 export type ActionResult = { ok?: boolean; error?: string; id?: string };
@@ -22,7 +21,7 @@ export async function runAction(fn: () => Promise<void | { id?: string }>): Prom
     const res = await fn();
     return { ok: true, ...(res ?? {}) };
   } catch (e) {
-    if (isRedirectError(e) || isNotFoundError(e)) throw e;
+    unstable_rethrow(e); // redirect() / notFound() must propagate
     if (e instanceof ZodError) {
       const issue = e.issues[0];
       const path = issue?.path.join(".");

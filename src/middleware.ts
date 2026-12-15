@@ -18,8 +18,8 @@ const isProtectedRoute = createRouteMatcher([
   "/:locale/bolsa/:id/reservar(.*)",
 ]);
 
-export default clerkMiddleware((auth, req) => {
-  if (isProtectedRoute(req)) auth().protect();
+export default clerkMiddleware(async (auth, req) => {
+  if (isProtectedRoute(req)) await auth.protect();
 
   // API routes (crons, uploads) authenticate themselves and have no locale
   if (req.nextUrl.pathname.startsWith("/api")) return;

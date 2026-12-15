@@ -1,13 +1,14 @@
 import { SignIn } from "@clerk/nextjs";
 
 // Clerk's component on our own route. Email code + Google are enabled in the Clerk dashboard.
-export default function SignInPage({ params }: { params: { locale: string } }) {
+export default async function SignInPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   return (
     <SignIn
-      path={`/${params.locale}/sign-in`}
+      path={`/${locale}/sign-in`}
       routing="path"
-      signUpUrl={`/${params.locale}/sign-up`}
-      fallbackRedirectUrl={`/${params.locale}/auth-callback`}
+      signUpUrl={`/${locale}/sign-up`}
+      fallbackRedirectUrl={`/${locale}/auth-callback`}
     />
   );
 }

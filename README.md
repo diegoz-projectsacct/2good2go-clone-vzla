@@ -1,4 +1,4 @@
-# 2good2go-clone-vzla ({{BRAND}})
+# 2good2go-clone-vzla (Sobrify)
 
 A marketplace where Venezuelan food businesses sell their same-day surplus as low-cost mystery bags ("bolsas sorpresa"), reserved and paid in the app and collected in person.
 
@@ -14,7 +14,7 @@ pnpm db:migrate                 # first run: name the migration "init"
 pnpm dev                        # http://localhost:3000 → /es
 ```
 
-Prisma reads `.env`, not `.env.local`. Either put `DATABASE_URL` and `DIRECT_URL` in `.env` too (it's git-ignored), or run with `pnpm dotenv -e .env.local -- prisma …`.
+The `db:*` scripts load `.env.local` (through dotenv-cli), so all keys live in that one file.
 
 ### Clerk
 1. Create a new application. Sign-in options: **Email (verification code)** and **Google**.

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Inter } from "next/font/google";
+import { Manrope, Quicksand } from "next/font/google";
 import { notFound } from "next/navigation";
 import { ClerkProvider } from "@clerk/nextjs";
 import { esES, enUS } from "@clerk/localizations";
@@ -12,7 +12,9 @@ import { siteConfig } from "@/config/site";
 import { TZ } from "@/lib/time";
 import "@/styles/globals.css";
 
-const sans = Inter({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
+const sans = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
+// Headings and wordmark: the rounded sans from the Sobrify style guide
+const display = Quicksand({ subsets: ["latin"], display: "swap", variable: "--font-display" });
 
 export const metadata: Metadata = {
   title: { default: siteConfig.name, template: `%s · ${siteConfig.name}` },
@@ -23,32 +25,34 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ec6a2c",
+  themeColor: "#FF6200",
 };
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export default async function LocaleLayout({ children, params }: { children: ReactNode; params: { locale: string } }) {
-  const { locale } = params;
+export default async function LocaleLayout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   if (!isLocale(locale)) notFound();
   setRequestLocale(locale);
   const messages = await getMessages();
 
   return (
-    <ClerkProvider
-      localization={locale === "es" ? esES : enUS}
-      appearance={{ variables: { colorPrimary: "#ec6a2c", borderRadius: "0.75rem" } }}
-    >
-      <html lang={locale} className={sans.variable}>
-        <body className="min-h-dvh font-sans">
+    <html lang={locale} className={`${sans.variable} ${display.variable}`}>
+      <body className="min-h-dvh font-sans">
+        {/* Clerk Core 3: the provider lives inside <body> */}
+        <ClerkProvider
+          localization={locale === "es" ? esES : enUS}
+          appearance={{ variables: { colorPrimary: "#FF6200", colorForeground: "#1E1E1E", borderRadius: "1rem" } }}
+          afterSignOutUrl={`/${locale}`}
+        >
           <NextIntlClientProvider locale={locale} messages={messages} timeZone={TZ}>
             {children}
             <Toaster />
           </NextIntlClientProvider>
-        </body>
-      </html>
-    </ClerkProvider>
+        </ClerkProvider>
+      </body>
+    </html>
   );
 }

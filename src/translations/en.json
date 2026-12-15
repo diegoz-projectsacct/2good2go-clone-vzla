@@ -18,11 +18,114 @@
     "language": "Language"
   },
   "Landing": {
-    "title": "Good food left over today, at less than half price",
-    "subtitle": "Reserve a mystery bag from bakeries, cafés and restaurants near you and pick it up at the end of the day.",
-    "cta": "See bags near me",
-    "merchantCta": "Have a business? Sign it up",
-    "zones": "Available in Chacao, Altamira and Las Mercedes"
+    "nav": {
+      "how": "How it works",
+      "merchants": "For businesses",
+      "faq": "Help",
+      "signIn": "Sign in",
+      "browse": "See bags"
+    },
+    "hero": {
+      "titleA": "Save food.",
+      "titleB": "Save money.",
+      "subtitle": "Mystery bags with today's leftovers from bakeries, cafés and restaurants in Caracas, at less than half price.",
+      "zoneLabel": "Where are you?",
+      "zonePlaceholder": "Choose your area",
+      "search": "See bags",
+      "note": "At least 50% off · Pago Móvil, Zelle or cash",
+      "cat": {
+        "bakery": "Bakeries",
+        "cafe": "Cafés",
+        "dessert": "Desserts",
+        "pizza": "Pizza",
+        "sushi": "Sushi",
+        "empanada": "Empanadas"
+      }
+    },
+    "zones": {
+      "chacao": "Chacao",
+      "altamira": "Altamira",
+      "las-mercedes": "Las Mercedes"
+    },
+    "today": {
+      "title": "Today's bags near you",
+      "subtitle": "This is how they look in the app (examples).",
+      "seeAll": "See all",
+      "left": "{count} left",
+      "pickup": "Pick up {time}",
+      "value": "worth {value}",
+      "b1": "Sweet & savoury bread",
+      "s1": "Bakery",
+      "b2": "Burger & fries",
+      "s2": "Burger joint",
+      "b3": "Rolls of the day",
+      "s3": "Sushi bar",
+      "b4": "Rotisserie chicken & yuca",
+      "s4": "Chicken spot",
+      "b5": "Pizza slices",
+      "s5": "Pizzeria"
+    },
+    "how": {
+      "title": "As easy as that",
+      "subtitle": "It all happens the same day, near you.",
+      "s1t": "Browse",
+      "s1d": "See today's bags in your area, with price, pickup window and how many are left.",
+      "s2t": "Reserve",
+      "s2d": "Grab your bag in seconds. It's set aside in your name.",
+      "s3t": "Pay",
+      "s3d": "With Pago Móvil or Zelle in the app, or in cash (USD) at pickup if the business accepts it.",
+      "s4t": "Pick up",
+      "s4d": "Stop by during the pickup window, show your order and take home the surprise."
+    },
+    "app": {
+      "title": "All from your phone",
+      "subtitle": "Find a bag, see what's in it and when to stop by, then show your code at the store.",
+      "alt": "Three Sobrify screens: browsing nearby bags, a bakery bag's details and the pickup code.",
+      "caption": "Example preview",
+      "cta": "Get started",
+      "b1": "See what's on today in your area",
+      "b2": "Reserve and pay in seconds",
+      "b3": "Show your code and you're done"
+    },
+    "why": {
+      "title": "Good for your wallet, your neighbourhood and the planet",
+      "saveT": "Real savings",
+      "saveD": "Every bag is worth at least twice what you pay. Prices in dollars and bolívares at today's rate.",
+      "discoverT": "Discover places",
+      "discoverD": "Try the bakery around the corner or that café you've been meaning to visit, without overspending.",
+      "wasteT": "Rescue food",
+      "wasteD": "What didn't sell today ends up on your table, not in the bin.",
+      "posterAlt": "Sobrify poster: \"Lo bueno no se bota.\" (Good food doesn't get thrown away), with a pixel-art food box."
+    },
+    "join": {
+      "mTitle": "Have a business?",
+      "mText": "Post mystery bags with what didn't sell and recover revenue that's lost today.",
+      "mCta": "Sign up my business",
+      "mP1": "You decide how many bags, the price and the pickup time.",
+      "mP2": "Check payments and pickups from a simple dashboard on your phone.",
+      "mP3": "You only pay commission on bags that get picked up.",
+      "cTitle": "Create your account",
+      "cText": "Save your favourite places and find out when they post new bags.",
+      "cCta": "Sign up"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": "What's in the bag?",
+      "a1": "It's a surprise: it depends on what's left that day. The business says what kind of food it is (bread, desserts, prepared meals…) and its estimated value, which is always at least twice the price.",
+      "q2": "How do I pay?",
+      "a2": "With Pago Móvil or Zelle: you upload the reference in the app and the business verifies it. Some businesses also take US dollar cash at pickup.",
+      "q3": "What if I can't make it?",
+      "a3": "You can cancel for free as long as you haven't paid yet. If you've paid and don't show up during the pickup window, the order is marked as not collected.",
+      "q4": "Where is it available?",
+      "a4": "We're starting in Chacao, Altamira and Las Mercedes, and adding more areas of Caracas."
+    },
+    "footer": {
+      "blurb": "Leftover food, at a good price. Made in Caracas.",
+      "explore": "Explore",
+      "business": "Businesses",
+      "zones": "Areas",
+      "rights": "© {year} Sobrify"
+    }
   },
   "Explore": {
     "title": "Explore",
@@ -48,7 +151,12 @@
     "phase1": "Metrics, businesses, zones and the exchange rate arrive in phase 6."
   },
   "Nav": {
-    "groups": { "today": "Today", "sell": "Sell", "business": "Business", "platform": "Platform" },
+    "groups": {
+      "today": "Today",
+      "sell": "Sell",
+      "business": "Business",
+      "platform": "Platform"
+    },
     "today": "Today",
     "bags": "Bags",
     "orders": "Orders",

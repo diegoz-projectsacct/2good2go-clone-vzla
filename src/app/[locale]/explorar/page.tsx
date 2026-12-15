@@ -3,8 +3,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { EmptyState, PageHeader } from "@/components/shell/primitives";
 
 // Placeholder: the bag list, filters and map arrive in phase 4.
-export default async function ExplorePage({ params }: { params: { locale: string } }) {
-  setRequestLocale(params.locale);
+export default async function ExplorePage({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale);
   const t = await getTranslations("Explore");
   return (
     <main className="mx-auto max-w-xl px-4 py-6">

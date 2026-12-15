@@ -8,8 +8,8 @@ import { requireMerchant } from "@/lib/auth";
 import { hiddenNavKeys, readFeatures } from "@/lib/features";
 import { AppShell } from "@/components/shell/app-shell";
 
-export default async function MerchantLayout({ children, params }: { children: ReactNode; params: { org: string } }) {
-  const ctx = await requireMerchant(params.org);
+export default async function MerchantLayout({ children, params }: { children: ReactNode; params: Promise<{ org: string }> }) {
+  const ctx = await requireMerchant((await params).org);
   const t = await getTranslations("Merchant");
 
   const merchants = await db.merchant.findMany({

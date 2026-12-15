@@ -15,7 +15,7 @@ export { ALL_ROLES, MANAGERS, OWNERS, assertRole, hasRole } from "@/lib/roles";
  * an email from the env var revokes access on the next visit.
  */
 export const getDbUser = cache(async () => {
-  const { userId } = auth();
+  const { userId } = await auth();
   if (!userId) return null;
 
   const admins = parseAdminEmails(process.env.PLATFORM_ADMIN_EMAILS);

@@ -1,5 +1,4 @@
-// Phase 1: identity & tenancy only. Phase 2 adds zones, stores, bags, orders… (see PLAN.md §3)
-
+// Phase 2: the full data model (PLAN.md §3). Raw-SQL constraints live in the migration.
 generator client {
   provider = "prisma-client-js"
 }
@@ -10,23 +9,36 @@ datasource db {
   directUrl = env("DIRECT_URL") // direct (migrations)
 }
 
-// Every signed-in person. Anyone can buy bags; merchant access comes only from Membership.
+// ═══ Identity ═══════════════════════════════════════════════════════
 model User {
-  id              String       @id @default(uuid())
-  createdAt       DateTime     @default(now())
-  updatedAt       DateTime     @updatedAt
-  clerkId         String       @unique
-  email           String       @unique
-  name            String?
-  phone           String? // E.164, +58…
-  cedula          String? // V-12345678
-  locale          String       @default("es")
-  imageUrl        String?
-  isPlatformAdmin Boolean      @default(false) // synced from PLATFORM_ADMIN_EMAILS on each visit
-  trustScore      Int          @default(100)
-  blockedAt       DateTime?
-  blockedReason   String?
-  memberships     Membership[]
+  id                String             @id @default(uuid())
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  clerkId           String             @unique
+  email             String             @unique
+  name              String?
+  phone             String? // E.164, +58…
+  cedula            String? // V-12345678
+  locale            String             @default("es")
+  imageUrl          String?
+  homeZoneId        String?
+  isPlatformAdmin   Boolean            @default(false) // synced from PLATFORM_ADMIN_EMAILS on each visit
+  trustScore        Int                @default(100)
+  blockedAt         DateTime?
+  blockedReason     String?
+  homeZone          Zone?              @relation(fields: [homeZoneId], references: [id], onDelete: SetNull)
+  memberships       Membership[]
+  orders            Order[]            @relation("CustomerOrders")
+  favorites         Favorite[]
+  reviews           Review[]
+  notifications     Notification[]
+  orderEvents       OrderEvent[]
+  reviewedProofs    PaymentProof[]     @relation("ProofReviewer")
+  disputesOpened    Dispute[]          @relation("DisputeOpener")
+  disputesResolved  Dispute[]          @relation("DisputeResolver")
+  ratesCreated      ExchangeRate[]
+  auditLogs         AuditLog[]
+  pushSubscriptions PushSubscription[]
 }
 
 enum MerchantStatus {
@@ -38,28 +50,31 @@ enum MerchantStatus {
 enum MerchantRole {
   OWNER
   MANAGER
-  STAFF // validates pickups and verifies payments only
+  STAFF
 }
 
-// The tenant: one food business (may have several stores).
 model Merchant {
-  id             String         @id @default(uuid())
-  createdAt      DateTime       @default(now())
-  updatedAt      DateTime       @updatedAt
-  slug           String         @unique // /m/[org]
+  id             String                @id @default(uuid())
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+  slug           String                @unique // /m/[org]
   legalName      String
   tradeName      String
   rif            String // J-12345678-9
-  contactPhone   String?
-  status         MerchantStatus @default(PENDING_REVIEW)
+  contactPhone   String? // WhatsApp for onboarding contact
+  status         MerchantStatus        @default(PENDING_REVIEW)
   reviewNote     String?
   approvedAt     DateTime?
-  features       Json? // see src/lib/features.ts; missing keys take their default
-  feePerBagUsd   Decimal        @default(0) @db.Decimal(10, 2)
+  features       Json? // { zelle: true, usdCash: false }; missing = default from features.ts
+  feePerBagUsd   Decimal               @default(0) @db.Decimal(10, 2)
   feeWaivedUntil DateTime?
   logoUrl        String?
+  isDemo         Boolean               @default(false) // seeded sample data: never shown as a real partner in production
   memberships    Membership[]
   invitations    Invitation[]
+  stores         Store[]
+  orders         Order[]
+  statements     CommissionStatement[]
 
   @@index([status])
 }
@@ -97,4 +112,435 @@ model Invitation {
 
   @@index([email, status])
   @@index([merchantId, status])
+}
+
+// ═══ Places ═════════════════════════════════════════════════════════
+model Zone {
+  id        String  @id @default(uuid())
+  city      String // "Caracas"
+  name      String // "Chacao"
+  slug      String
+  centerLat Decimal @db.Decimal(9, 6)
+  centerLng Decimal @db.Decimal(9, 6)
+  active    Boolean @default(true)
+  sortOrder Int     @default(0)
+  stores    Store[]
+  users     User[]
+
+  @@unique([city, slug])
+}
+
+enum StoreCategory {
+  BAKERY
+  CAFE
+  RESTAURANT
+  GROCERY
+  BODEGON
+  SUPERMARKET
+  DESSERTS
+  OTHER
+}
+
+model Store {
+  id                 String          @id @default(uuid())
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+  merchantId         String
+  zoneId             String
+  slug               String          @unique // /tienda/[slug]
+  name               String
+  address            String
+  lat                Decimal         @db.Decimal(9, 6)
+  lng                Decimal         @db.Decimal(9, 6)
+  phone              String?
+  photoUrl           String?
+  categories         StoreCategory[]
+  active             Boolean         @default(true)
+  pickupInstructions String?
+  // Pago Móvil (shown at checkout; customer pays the store directly)
+  pmBankCode         String? // "0102", "0134"… (list in src/lib/payments/banks.ts)
+  pmPhone            String?
+  pmIdDocument       String? // V-/J- number
+  zelleEmail         String?
+  zelleName          String?
+  acceptsUsdCash     Boolean         @default(false)
+  ratingAvg          Decimal         @default(0) @db.Decimal(3, 2) // denormalised, updated on review
+  ratingCount        Int             @default(0)
+  merchant           Merchant        @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  zone               Zone            @relation(fields: [zoneId], references: [id])
+  templates          BagTemplate[]
+  drops              BagDrop[]
+  orders             Order[]
+  reviews            Review[]
+  favorites          Favorite[]
+  paymentProofs      PaymentProof[]
+
+  @@index([zoneId, active])
+  @@index([merchantId])
+}
+
+// ═══ Bags & inventory ═══════════════════════════════════════════════
+enum DietaryTag {
+  VEGETARIAN
+  VEGAN
+  GLUTEN_FREE
+  LACTOSE_FREE
+  HALAL
+  KOSHER
+}
+
+model BagTemplate {
+  id                String        @id @default(uuid())
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  storeId           String
+  title             String
+  description       String?
+  category          StoreCategory
+  priceUsd          Decimal       @db.Decimal(10, 2)
+  estimatedValueUsd Decimal       @db.Decimal(10, 2) // zod: ≥ 2 × priceUsd
+  defaultDailyQty   Int
+  daysOfWeek        Int[] // 0 = Sunday … 6 = Saturday (Caracas)
+  pickupStart       String // "HH:mm" Caracas
+  pickupEnd         String // "HH:mm" Caracas, > pickupStart (no overnight)
+  dietaryTags       DietaryTag[]
+  allergenNote      String?
+  photoUrl          String?
+  active            Boolean       @default(true)
+  store             Store         @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  drops             BagDrop[]
+
+  @@index([storeId, active])
+}
+
+enum DropStatus {
+  SCHEDULED
+  LIVE
+  SOLD_OUT
+  CLOSED
+  CANCELLED
+}
+
+model BagDrop {
+  id                String        @id @default(uuid())
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  templateId        String? // null = one-off "bolsa extra"
+  storeId           String
+  date              DateTime      @db.Date // Caracas calendar date
+  // snapshot from the template (D5)
+  title             String
+  description       String?
+  category          StoreCategory
+  priceUsd          Decimal       @db.Decimal(10, 2)
+  estimatedValueUsd Decimal       @db.Decimal(10, 2)
+  dietaryTags       DietaryTag[]
+  allergenNote      String?
+  photoUrl          String?
+  pickupStartAt     DateTime // absolute UTC
+  pickupEndAt       DateTime
+  quantity          Int
+  reservedCount     Int           @default(0) // RESERVED / PAYMENT_* / PAID
+  soldCount         Int           @default(0) // COLLECTED + NO_SHOW
+  status            DropStatus    @default(SCHEDULED)
+  cancelledReason   String?
+  template          BagTemplate?  @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  store             Store         @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  orders            Order[]
+
+  @@unique([templateId, date])
+  @@index([storeId, date, status])
+  @@index([status, pickupEndAt])
+}
+
+// raw SQL in the migration: CHECK ("reservedCount" >= 0 AND "soldCount" >= 0
+//                                  AND "reservedCount" + "soldCount" <= "quantity")
+
+// ═══ Orders & payments ══════════════════════════════════════════════
+enum OrderStatus {
+  RESERVED
+  PAYMENT_SUBMITTED
+  PAYMENT_REJECTED
+  PAID
+  COLLECTED
+  EXPIRED
+  CANCELLED
+  NO_SHOW
+  CANCELLED_BY_STORE
+  REFUND_PENDING
+  REFUNDED
+}
+
+enum PaymentMethod {
+  PAGO_MOVIL
+  ZELLE
+  USD_CASH
+}
+
+enum ActorType {
+  CUSTOMER
+  MERCHANT
+  ADMIN
+  SYSTEM
+}
+
+model Order {
+  id              String         @id @default(uuid())
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  code            String         @unique // "K7M4-Q2XH" (order-code.ts)
+  customerId      String
+  merchantId      String // denormalised for tenant filtering
+  storeId         String
+  dropId          String
+  qty             Int // 1..2
+  unitPriceUsd    Decimal        @db.Decimal(10, 2)
+  totalUsd        Decimal        @db.Decimal(10, 2)
+  exchangeRateId  String
+  rateSnapshot    Decimal        @db.Decimal(20, 8)
+  totalVes        Decimal        @db.Decimal(14, 2)
+  paymentMethod   PaymentMethod
+  status          OrderStatus    @default(RESERVED)
+  payBy           DateTime? // reservation / resubmit deadline (null for USD_CASH)
+  resubmitCount   Int            @default(0) // max 1
+  pickupCode      String // 6 chars, no 0/O/1/I/L
+  paidAt          DateTime?
+  collectedAt     DateTime?
+  cancelledReason String?
+  refundReference String?
+  customer        User           @relation("CustomerOrders", fields: [customerId], references: [id])
+  merchant        Merchant       @relation(fields: [merchantId], references: [id])
+  store           Store          @relation(fields: [storeId], references: [id])
+  drop            BagDrop        @relation(fields: [dropId], references: [id])
+  exchangeRate    ExchangeRate   @relation(fields: [exchangeRateId], references: [id])
+  events          OrderEvent[]
+  proofs          PaymentProof[]
+  review          Review?
+  dispute         Dispute?
+
+  @@unique([dropId, pickupCode])
+  @@index([customerId, createdAt])
+  @@index([storeId, status])
+  @@index([merchantId, status, createdAt])
+  @@index([status, payBy])
+}
+
+model OrderEvent {
+  id          String       @id @default(uuid())
+  createdAt   DateTime     @default(now())
+  orderId     String
+  from        OrderStatus?
+  to          OrderStatus
+  actorUserId String?
+  actorType   ActorType
+  note        String?
+  order       Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  actor       User?        @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+
+  @@index([orderId, createdAt])
+}
+
+enum ProofStatus {
+  SUBMITTED
+  APPROVED
+  REJECTED
+}
+
+model PaymentProof {
+  id              String        @id @default(uuid())
+  createdAt       DateTime      @default(now())
+  orderId         String
+  storeId         String // denormalised for the uniqueness check (D6)
+  method          PaymentMethod
+  bankCode        String? // Pago Móvil issuing bank
+  payerPhone      String?
+  payerIdDocument String?
+  payerName       String? // Zelle
+  reference       String // ≥ 4 digits (Pago Móvil)
+  amountVes       Decimal?      @db.Decimal(14, 2)
+  amountUsd       Decimal?      @db.Decimal(10, 2) // Zelle
+  screenshotUrl   String?
+  status          ProofStatus   @default(SUBMITTED)
+  reviewedById    String?
+  reviewedAt      DateTime?
+  rejectReason    String?
+  order           Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  store           Store         @relation(fields: [storeId], references: [id])
+  reviewedBy      User?         @relation("ProofReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([storeId, status, createdAt])
+}
+
+// raw SQL: CREATE UNIQUE INDEX "PaymentProof_store_bank_ref_live"
+//   ON "PaymentProof" ("storeId", COALESCE("bankCode", ''), "reference") WHERE "status" <> 'REJECTED';
+
+// ═══ Exchange rate ══════════════════════════════════════════════════
+enum RateSource {
+  BCV
+  MANUAL
+}
+
+model ExchangeRate {
+  id            String     @id @default(uuid())
+  effectiveDate DateTime   @db.Date
+  source        RateSource
+  usdToVes      Decimal    @db.Decimal(20, 8)
+  fetchedAt     DateTime   @default(now())
+  createdById   String?
+  note          String?
+  createdBy     User?      @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  orders        Order[]
+
+  @@index([effectiveDate, source, fetchedAt])
+}
+
+// ═══ Social ═════════════════════════════════════════════════════════
+enum ReviewTag {
+  GOOD_VALUE
+  FRESH
+  FRIENDLY
+  GREAT_VARIETY
+  QUICK_PICKUP
+  GENEROUS
+}
+
+model Review {
+  id         String      @id @default(uuid())
+  createdAt  DateTime    @default(now())
+  orderId    String      @unique
+  customerId String
+  storeId    String
+  stars      Int // 1..5 (CHECK in SQL)
+  tags       ReviewTag[]
+  comment    String?
+  hiddenAt   DateTime?
+  order      Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  customer   User        @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  store      Store       @relation(fields: [storeId], references: [id], onDelete: Cascade)
+
+  @@index([storeId, createdAt])
+}
+
+model Favorite {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  userId    String
+  storeId   String
+  notify    Boolean  @default(true)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  store     Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, storeId])
+  @@index([storeId])
+}
+
+// ═══ Notifications ══════════════════════════════════════════════════
+enum NotificationChannel {
+  EMAIL
+  PUSH
+  WHATSAPP
+  IN_APP
+}
+
+enum NotificationStatus {
+  QUEUED
+  SENT
+  FAILED
+  SKIPPED
+}
+
+model Notification {
+  id            String              @id @default(uuid())
+  createdAt     DateTime            @default(now())
+  userId        String
+  channel       NotificationChannel
+  template      String // key in notifications/templates.ts
+  payload       Json
+  dedupeKey     String?             @unique // "pickup-reminder:<orderId>" so crons are idempotent
+  status        NotificationStatus  @default(QUEUED)
+  attempts      Int                 @default(0)
+  nextAttemptAt DateTime            @default(now())
+  lastError     String?
+  sentAt        DateTime?
+  readAt        DateTime? // IN_APP
+  user          User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status, nextAttemptAt])
+  @@index([userId, channel, readAt])
+}
+
+model PushSubscription {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  userId    String
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ═══ Money owed to the platform ═════════════════════════════════════
+enum StatementStatus {
+  DRAFT
+  ISSUED
+  PAID
+  WAIVED
+}
+
+model CommissionStatement {
+  id               String          @id @default(uuid())
+  createdAt        DateTime        @default(now())
+  merchantId       String
+  periodStart      DateTime        @db.Date
+  periodEnd        DateTime        @db.Date
+  bagsCount        Int
+  feePerBagUsd     Decimal         @db.Decimal(10, 2) // snapshot
+  feeUsd           Decimal         @db.Decimal(10, 2)
+  status           StatementStatus @default(DRAFT)
+  paidAt           DateTime?
+  paymentReference String?
+  merchant         Merchant        @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+
+  @@unique([merchantId, periodStart])
+}
+
+// ═══ Support ════════════════════════════════════════════════════════
+enum DisputeStatus {
+  OPEN
+  RESOLVED_FOR_CUSTOMER
+  RESOLVED_FOR_MERCHANT
+  DISMISSED
+}
+
+model Dispute {
+  id           String        @id @default(uuid())
+  createdAt    DateTime      @default(now())
+  orderId      String        @unique
+  openedById   String
+  reason       String
+  status       DisputeStatus @default(OPEN)
+  resolution   String?
+  resolvedById String?
+  resolvedAt   DateTime?
+  order        Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  openedBy     User          @relation("DisputeOpener", fields: [openedById], references: [id])
+  resolvedBy   User?         @relation("DisputeResolver", fields: [resolvedById], references: [id])
+
+  @@index([status, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  createdAt  DateTime @default(now())
+  actorId    String?
+  action     String // "merchant.approve", "rate.manual", "user.block"…
+  targetType String
+  targetId   String
+  data       Json?
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([targetType, targetId])
+  @@index([createdAt])
 }

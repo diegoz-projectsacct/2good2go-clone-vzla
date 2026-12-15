@@ -2,13 +2,13 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { UserButton } from "@clerk/nextjs";
+import { BrandLogo } from "@/components/brand-logo";
 import { useTranslations } from "next-intl";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import type { MerchantRole } from "@prisma/client";
 import { Link, usePathname } from "@/i18n/routing";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { adminNav, isActive, merchantNav, visibleNav } from "@/config/nav";
-import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 interface AppShellProps {
@@ -45,7 +45,7 @@ export function AppShell({ area, base, title, switcher, role, hiddenNav, banner,
       >
         <div className="flex h-full flex-col overflow-y-auto p-4">
           <div className="mb-6 px-2">
-            <p className="text-lg font-bold leading-tight">{siteConfig.name}</p>
+            <BrandLogo className="text-base" />
             {switcher && switcher.length > 1 ? (
               <select
                 aria-label={title}

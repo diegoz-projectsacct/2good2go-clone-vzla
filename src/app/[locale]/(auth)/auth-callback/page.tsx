@@ -16,10 +16,11 @@ export default async function AuthCallbackPage({
   params,
   searchParams,
 }: {
-  params: { locale: string };
-  searchParams: { next?: string };
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ next?: string }>;
 }) {
-  const { locale } = params;
+  const { locale } = await params;
+  const { next: nextParam } = await searchParams;
   const user = await getDbUser();
   if (!user) redirect(`/${locale}/sign-in`);
 
@@ -37,7 +38,7 @@ export default async function AuthCallbackPage({
     ]);
   }
 
-  const next = safeNextPath(searchParams.next);
+  const next = safeNextPath(nextParam);
   if (next) redirect(next);
 
   const membership = await db.membership.findFirst({

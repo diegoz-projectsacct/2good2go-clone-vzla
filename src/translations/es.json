@@ -18,11 +18,114 @@
     "language": "Idioma"
   },
   "Landing": {
-    "title": "Comida rica que sobró hoy, a menos de la mitad de precio",
-    "subtitle": "Reserva una bolsa sorpresa en panaderías, cafés y restaurantes de tu zona y búscala al final del día.",
-    "cta": "Ver bolsas cerca de mí",
-    "merchantCta": "¿Tienes un negocio? Regístralo",
-    "zones": "Disponible en Chacao, Altamira y Las Mercedes"
+    "nav": {
+      "how": "Cómo funciona",
+      "merchants": "Para comercios",
+      "faq": "Ayuda",
+      "signIn": "Iniciar sesión",
+      "browse": "Ver bolsas"
+    },
+    "hero": {
+      "titleA": "Salva comida.",
+      "titleB": "Ahorra plata.",
+      "subtitle": "Bolsas sorpresa con lo que sobró hoy en panaderías, cafés y restaurantes de Caracas, a menos de la mitad de precio.",
+      "zoneLabel": "¿Dónde estás?",
+      "zonePlaceholder": "Elige tu zona",
+      "search": "Ver bolsas",
+      "note": "Al menos 50% de descuento · Pago Móvil, Zelle o efectivo",
+      "cat": {
+        "bakery": "Panaderías",
+        "cafe": "Cafés",
+        "dessert": "Postres",
+        "pizza": "Pizza",
+        "sushi": "Sushi",
+        "empanada": "Empanadas"
+      }
+    },
+    "zones": {
+      "chacao": "Chacao",
+      "altamira": "Altamira",
+      "las-mercedes": "Las Mercedes"
+    },
+    "today": {
+      "title": "Bolsas de hoy cerca de ti",
+      "subtitle": "Así se ven en la app (ejemplos).",
+      "seeAll": "Ver todas",
+      "left": "Quedan {count}",
+      "pickup": "Recoge {time}",
+      "value": "vale {value}",
+      "b1": "Pan dulce y salado",
+      "s1": "Panadería",
+      "b2": "Hamburguesa y papas",
+      "s2": "Hamburguesería",
+      "b3": "Rolls del día",
+      "s3": "Sushi bar",
+      "b4": "Pollo a la brasa con yuca",
+      "s4": "Pollera",
+      "b5": "Porciones de pizza",
+      "s5": "Pizzería"
+    },
+    "how": {
+      "title": "Así de fácil",
+      "subtitle": "Todo pasa el mismo día, cerca de ti.",
+      "s1t": "Explora",
+      "s1d": "Mira las bolsas de hoy en tu zona, con precio, horario de retiro y cuántas quedan.",
+      "s2t": "Reserva",
+      "s2d": "Aparta tu bolsa en segundos. Queda guardada a tu nombre.",
+      "s3t": "Paga",
+      "s3d": "Con Pago Móvil o Zelle desde la app, o en efectivo (USD) al recoger si el comercio lo acepta.",
+      "s4t": "Recoge",
+      "s4d": "Pasa por el local en la ventana de retiro, muestra tu pedido y llévate la sorpresa."
+    },
+    "app": {
+      "title": "Todo desde tu teléfono",
+      "subtitle": "Encuentra la bolsa, mira qué trae y a qué hora pasar, y muestra tu código en la tienda.",
+      "alt": "Tres pantallas de Sobrify: explorar bolsas cercanas, detalle de una bolsa de panadería y el código de recogida.",
+      "caption": "Vista de ejemplo",
+      "cta": "Empezar ahora",
+      "b1": "Mira qué hay hoy en tu zona",
+      "b2": "Reserva y paga en segundos",
+      "b3": "Muestra tu código y listo"
+    },
+    "why": {
+      "title": "Bueno para tu bolsillo, tu barrio y el planeta",
+      "saveT": "Ahorras de verdad",
+      "saveD": "Cada bolsa vale al menos el doble de lo que pagas. Precio en dólares y en bolívares a la tasa del día.",
+      "discoverT": "Descubres lugares",
+      "discoverD": "Prueba la panadería de la esquina o ese café que siempre quisiste conocer, sin gastar de más.",
+      "wasteT": "Salvas comida",
+      "wasteD": "Lo que no se vendió hoy termina en tu mesa y no en la basura.",
+      "posterAlt": "Afiche de Sobrify: «Lo bueno no se bota.», con una caja de comida en pixel art."
+    },
+    "join": {
+      "mTitle": "¿Tienes un negocio?",
+      "mText": "Publica bolsas sorpresa con lo que no se vendió y recupera ingresos que hoy se pierden.",
+      "mCta": "Registrar mi negocio",
+      "mP1": "Tú decides cuántas bolsas, el precio y la hora de retiro.",
+      "mP2": "Verifica pagos y entregas desde un panel sencillo, en el teléfono.",
+      "mP3": "Solo pagas comisión por las bolsas que se recogen.",
+      "cTitle": "Crea tu cuenta",
+      "cText": "Guarda tus comercios favoritos y entérate cuando publiquen bolsas nuevas.",
+      "cCta": "Registrarme"
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "q1": "¿Qué trae la bolsa?",
+      "a1": "Es sorpresa: depende de lo que sobre ese día. El comercio indica el tipo de comida (pan, postres, comida preparada…) y el valor estimado, que siempre es al menos el doble del precio.",
+      "q2": "¿Cómo pago?",
+      "a2": "Con Pago Móvil o Zelle: subes la referencia en la app y el comercio la verifica. Algunos comercios también aceptan efectivo en dólares al recoger.",
+      "q3": "¿Y si no puedo ir a buscarla?",
+      "a3": "Puedes cancelar sin costo mientras no hayas pagado. Si ya pagaste y no te presentas en la ventana de retiro, el pedido se marca como no retirado.",
+      "q4": "¿Dónde está disponible?",
+      "a4": "Arrancamos en Chacao, Altamira y Las Mercedes, y vamos sumando zonas de Caracas."
+    },
+    "footer": {
+      "blurb": "Comida que sobra, a buen precio. Hecho en Caracas.",
+      "explore": "Explora",
+      "business": "Comercios",
+      "zones": "Zonas",
+      "rights": "© {year} Sobrify"
+    }
   },
   "Explore": {
     "title": "Explorar",
@@ -48,7 +151,12 @@
     "phase1": "Métricas, comercios, zonas y tasa llegan en la fase 6."
   },
   "Nav": {
-    "groups": { "today": "Hoy", "sell": "Vender", "business": "Negocio", "platform": "Plataforma" },
+    "groups": {
+      "today": "Hoy",
+      "sell": "Vender",
+      "business": "Negocio",
+      "platform": "Plataforma"
+    },
     "today": "Hoy",
     "bags": "Bolsas",
     "orders": "Pedidos",

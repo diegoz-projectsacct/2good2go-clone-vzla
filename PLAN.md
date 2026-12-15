@@ -1,4 +1,4 @@
-# PLAN: {{BRAND}}, a surplus-food marketplace for Venezuela
+# PLAN: Sobrify, a surplus-food marketplace for Venezuela
 
 Status: **draft, waiting for approval**. No app code has been written yet.
 Reference repo: `../too-good-to-go/cleancloud` (patterns only, not its domain).
@@ -10,7 +10,7 @@ Reference repo: `../too-good-to-go/cleancloud` (patterns only, not its domain).
 | # | Topic | Prompt says | Plan | Why |
 |---|---|---|---|---|
 | D1 | Location | `./{{brand}}-app/` next to cleancloud | Build in this repo (`2good2go-clone-vzla`) | It's the repo you set up for this, with the right GitHub account |
-| D2 | Brand | `{{BRAND}}` | Keep the placeholder in code as `BRAND` in `src/config/site.ts` and in the translation files, so renaming is one edit | "2good2go" is too close to "Too Good To Go" to use as the public brand. It's fine as a private repo name |
+| D2 | Brand | `{{BRAND}}` | **Sobrify**, set once as `name` in `src/config/site.ts` | "2good2go" is too close to "Too Good To Go" to use as the public brand. It's fine as a private repo name |
 | D3 | `User.kind` | `CUSTOMER \| MERCHANT_USER` | **Drop it.** Every user can be a customer. Merchant access comes only from `Membership` | A shop owner also buys bags, and a stored "kind" drifts out of sync with memberships |
 | D4 | Crons | Vercel Cron every minute / hourly | Order rules are enforced **when data is read or written**, so they never depend on the cron. Crons only clean up (see §6). On the Vercel Hobby plan, crons run once a day at most, so either use **Vercel Pro** or an external pinger (cron-job.org / GitHub Actions) calling the same `/api/cron/*` routes with `CRON_SECRET` | Hobby can't run a cron every minute |
 | D5 | One-off "extra" bags | `@@unique([templateId, date])` | `BagDrop.templateId` is nullable. The drop **copies** title, price and value from the template (a snapshot). An extra drop has `templateId = null` | So an extra bag can coexist with the template's drop for that day, and editing a template doesn't change drops that are already live |
@@ -84,6 +84,8 @@ Everything uses one time zone, `TZ = "America/Caracas"` (UTC−4, no DST), set e
 ---
 
 ## 3. Prisma schema (full first draft)
+
+> **As built (Phase 2 migration)**, three changes from this draft: `User.imageUrl` is kept (Phase 1 already stores the Clerk avatar there); `Merchant.isDemo` marks seeded sample merchants, which are never presented as real partners; and `PushSubscription` gets a real `user` relation (cascade delete). Enums are written one value per line, as Prisma requires.
 
 ```prisma
 generator client { provider = "prisma-client-js" }
@@ -686,6 +688,6 @@ The phases are the same as the prompt's §12. I stop after each one with a summa
 | Phase 3 | **Mapbox** public token |
 | Phase 4 | **Vercel** project + Blob store (`BLOB_READ_WRITE_TOKEN`), and the choice of Pro or an external cron (D4) |
 | Phase 7 | **Resend** API key + a verified sending domain |
-| Anytime | The brand name (D2) |
+| Anytime | ~~The brand name (D2)~~ decided: Sobrify |
 
 You put the secrets in `.env.local` yourself. I'll only create `.env.example`, which holds variable names and no values.

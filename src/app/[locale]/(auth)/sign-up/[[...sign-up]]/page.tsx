@@ -1,12 +1,13 @@
 import { SignUp } from "@clerk/nextjs";
 
-export default function SignUpPage({ params }: { params: { locale: string } }) {
+export default async function SignUpPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   return (
     <SignUp
-      path={`/${params.locale}/sign-up`}
+      path={`/${locale}/sign-up`}
       routing="path"
-      signInUrl={`/${params.locale}/sign-in`}
-      fallbackRedirectUrl={`/${params.locale}/auth-callback`}
+      signInUrl={`/${locale}/sign-in`}
+      fallbackRedirectUrl={`/${locale}/auth-callback`}
     />
   );
 }

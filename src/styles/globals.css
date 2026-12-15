@@ -4,29 +4,35 @@
 
 @layer base {
   :root {
-    /* Brand placeholder: warm orange + dark plum. Swap these three when {{BRAND}} is decided. */
-    --brand: 18 85% 52%;
-    --brand-ink: 300 25% 14%;
-    --brand-soft: 30 100% 96%;
+    /*
+     * Sobrify palette (brand style guide):
+     *   Sobri Orange #FF6200 · Lavanda #A9A4F5 · Carbón #1E1E1E · Niebla #EDEDED · Cambur Yellow #FFD200
+     */
+    --brand: 23 100% 50%; /* Sobri Orange */
+    --brand-ink: 0 0% 12%; /* Carbón */
+    --brand-soft: 23 100% 96%;
+    --lavender: 244 80% 80%; /* Lavanda */
+    --cambur: 49 100% 50%; /* Cambur Yellow */
+    --fog: 0 0% 93%; /* Niebla */
 
-    --background: 30 33% 99%;
-    --foreground: 300 25% 14%;
+    --background: 0 0% 98%;
+    --foreground: 0 0% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 300 25% 14%;
-    --primary: 18 85% 52%;
+    --card-foreground: 0 0% 12%;
+    --primary: 23 100% 50%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 30 60% 95%;
-    --secondary-foreground: 300 25% 14%;
-    --muted: 30 20% 95%;
-    --muted-foreground: 300 6% 42%;
-    --accent: 30 60% 95%;
-    --accent-foreground: 300 25% 14%;
+    --secondary: 0 0% 93%;
+    --secondary-foreground: 0 0% 12%;
+    --muted: 0 0% 93%;
+    --muted-foreground: 0 0% 38%;
+    --accent: 0 0% 93%;
+    --accent-foreground: 0 0% 12%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 30 14% 88%;
-    --input: 30 14% 85%;
-    --ring: 18 85% 52%;
-    --radius: 0.75rem;
+    --border: 0 0% 86%;
+    --input: 0 0% 82%;
+    --ring: 23 100% 50%;
+    --radius: 1rem;
   }
 }
 

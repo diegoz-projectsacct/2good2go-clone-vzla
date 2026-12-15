@@ -4,8 +4,8 @@ import { requireMerchant } from "@/lib/auth";
 import { EmptyState, PageHeader } from "@/components/shell/primitives";
 
 // "Hoy" placeholder: drops, payment queue and pickups arrive in phase 3.
-export default async function MerchantTodayPage({ params }: { params: { org: string } }) {
-  const ctx = await requireMerchant(params.org);
+export default async function MerchantTodayPage({ params }: { params: Promise<{ org: string }> }) {
+  const ctx = await requireMerchant((await params).org);
   const t = await getTranslations("Merchant");
   return (
     <>
