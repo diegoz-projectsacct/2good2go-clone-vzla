@@ -15,7 +15,7 @@ export function usdToVes(usd: Money, rate: Money): Prisma.Decimal {
 function groupEsVe(v: Money): string {
   const fixed = toDecimal(v).toDecimalPlaces(2, Prisma.Decimal.ROUND_HALF_UP).toFixed(2);
   const negative = fixed.startsWith("-");
-  const [int, dec] = fixed.replace("-", "").split(".");
+  const [int = "0", dec = "00"] = fixed.replace("-", "").split(".");
   const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   return `${negative ? "-" : ""}${grouped},${dec}`;
 }

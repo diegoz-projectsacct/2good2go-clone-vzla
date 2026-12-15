@@ -29,7 +29,7 @@ function visibleStore(): Prisma.StoreWhereInput {
 const todayDate = () => new Date(`${caracasDateKey()}T00:00:00Z`);
 
 const dropInclude = {
-  store: { include: { zone: true } },
+  store: { include: { zone: true, merchant: { select: { isDemo: true } } } },
 } satisfies Prisma.BagDropInclude;
 
 export type CatalogDrop = Prisma.BagDropGetPayload<{ include: typeof dropInclude }>;

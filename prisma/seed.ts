@@ -7,7 +7,7 @@
  *  - RIFs are placeholders, and there are no phone numbers or payment details;
  *  - coordinates are approximate (street/neighbourhood level), not exact pins.
  */
-import { DropStatus, PrismaClient, RateSource, StoreCategory, type DietaryTag } from "@prisma/client";
+import { DropStatus, MerchantRole, PrismaClient, RateSource, StoreCategory, type DietaryTag } from "@prisma/client";
 import { caracasDateKey, caracasDateTime, caracasWeekday } from "../src/lib/time";
 
 const db = new PrismaClient();
@@ -375,6 +375,24 @@ async function main() {
   }
 
   console.log(`Seeded ${ZONES.length} zones, ${MERCHANTS.length} demo merchants/stores/templates, ${drops} drops for ${today}.`);
+
+  // ── dev only: `pnpm db:seed -- --link-users` makes every existing user OWNER of the demo merchants,
+  //    so the merchant console can be explored with real data. Never in production. ──
+  if (process.argv.includes("--link-users")) {
+    if (process.env.NODE_ENV === "production") throw new Error("--link-users is dev-only");
+    const users = await db.user.findMany({ select: { id: true } });
+    const demo = await db.merchant.findMany({ where: { isDemo: true }, select: { id: true } });
+    for (const u of users) {
+      for (const m of demo) {
+        await db.membership.upsert({
+          where: { userId_merchantId: { userId: u.id, merchantId: m.id } },
+          update: {},
+          create: { userId: u.id, merchantId: m.id, role: MerchantRole.OWNER },
+        });
+      }
+    }
+    console.log(`Linked ${users.length} user(s) as OWNER of ${demo.length} demo merchants.`);
+  }
 }
 
 main()

@@ -129,8 +129,43 @@
   },
   "Explore": {
     "title": "Explore",
-    "empty": "No bags in your area yet: we'll let you know.",
-    "comingSoon": "The bag list arrives in phase 4."
+    "allCaracas": "All of Caracas",
+    "city": "Caracas",
+    "zoneLabel": "Area",
+    "search": "Search bakeries, cafés, sushi…",
+    "catAll": "All",
+    "cat": {
+      "BAKERY": "Bakeries",
+      "CAFE": "Cafés",
+      "RESTAURANT": "Restaurants",
+      "DESSERTS": "Desserts",
+      "GROCERY": "Grocery",
+      "BODEGON": "Bodegones",
+      "SUPERMARKET": "Supermarkets",
+      "OTHER": "Other"
+    },
+    "left": "{count, plural, =0 {Sold out} one {# bag left} other {# bags left}}",
+    "soldOut": "Sold out",
+    "closed": "Closed",
+    "pickup": "Pick-up: {start} – {end}",
+    "new": "New",
+    "openTitle": "Available today",
+    "closedTitle": "Already closed today",
+    "closedHint": "Come back tomorrow: these places post bags every day.",
+    "count": "{count, plural, one {# bag} other {# bags}}",
+    "empty": "No bags match these filters.",
+    "emptyHint": "Try another area or category.",
+    "clearFilters": "Clear filters",
+    "myBusiness": "My business",
+    "notifications": "Notifications",
+    "demoNote": "Demo data: real Caracas businesses used as examples. They are not Sobrify partners.",
+    "nav": {
+      "explore": "Explore",
+      "map": "Map",
+      "orders": "Orders",
+      "profile": "Profile",
+      "soon": "Soon"
+    }
   },
   "Auth": {
     "signIn": "Sign in",
@@ -183,5 +218,67 @@
   "NotFound": {
     "title": "We couldn't find this page",
     "home": "Go home"
+  },
+  "Bag": {
+    "back": "Back",
+    "favorite": "Save to favourites",
+    "new": "New on Sobrify",
+    "surprise": "Mystery bag",
+    "value": "Real value ~{value}",
+    "pickupToday": "Pick up today: {start} – {end}",
+    "pickupClosed": "Today's pick-up has closed",
+    "payTitle": "How to pay",
+    "pagoMovil": "Pago Móvil",
+    "zelle": "Zelle",
+    "usdCash": "Cash (USD) at pick-up",
+    "allergens": "Allergens",
+    "atStore": "When you arrive",
+    "directions": "Directions",
+    "reserve": "Reserve mystery bag",
+    "reserveSoon": "Reservations switch on in the next phase.",
+    "soldOut": "Sold out",
+    "closed": "Closed for today",
+    "rate": "Bs. at a rate of {rate}",
+    "savings": "You save {percent}%",
+    "dietary": {
+      "VEGETARIAN": "Vegetarian",
+      "VEGAN": "Vegan",
+      "GLUTEN_FREE": "Gluten-free",
+      "LACTOSE_FREE": "Lactose-free",
+      "HALAL": "Halal",
+      "KOSHER": "Kosher"
+    }
+  },
+  "MerchantToday": {
+    "title": "Today",
+    "greeting": "Hi, {name}",
+    "kpiBags": "Bags posted",
+    "kpiReserved": "Reserved",
+    "kpiSold": "Sold",
+    "kpiPayments": "Payments to check",
+    "kpiRevenue": "Today's sales",
+    "dropsTitle": "Today's bags",
+    "noDrops": "You haven't posted bags today.",
+    "progress": "{sold} sold · {reserved} reserved · {left} free",
+    "viewPublic": "View as customer",
+    "status": {
+      "SCHEDULED": "Scheduled",
+      "LIVE": "On sale",
+      "SOLD_OUT": "Sold out",
+      "CLOSED": "Closed",
+      "CANCELLED": "Cancelled"
+    },
+    "validateTitle": "Validate pick-up",
+    "validateHint": "Type the customer's code or scan their QR.",
+    "codePlaceholder": "6-character code",
+    "validate": "Validate",
+    "scan": "Scan QR",
+    "validateSoon": "Code validation switches on in phase 5.",
+    "paymentsTitle": "Payments to check",
+    "paymentsEmpty": "No pending payments.",
+    "pickupsTitle": "Upcoming pick-ups",
+    "pickupsEmpty": "Nobody has a pick-up pending yet.",
+    "seeAll": "See all",
+    "demoBanner": "Demo business: this is sample data."
   }
 }

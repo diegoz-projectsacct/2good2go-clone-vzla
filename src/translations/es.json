@@ -129,8 +129,43 @@
   },
   "Explore": {
     "title": "Explorar",
-    "empty": "Aún no hay bolsas en tu zona: te avisamos.",
-    "comingSoon": "La lista de bolsas llega en la fase 4."
+    "allCaracas": "Todo Caracas",
+    "city": "Caracas",
+    "zoneLabel": "Zona",
+    "search": "Busca panaderías, cafés, sushi…",
+    "catAll": "Todas",
+    "cat": {
+      "BAKERY": "Panaderías",
+      "CAFE": "Cafés",
+      "RESTAURANT": "Restaurantes",
+      "DESSERTS": "Postres",
+      "GROCERY": "Mercado",
+      "BODEGON": "Bodegones",
+      "SUPERMARKET": "Supermercados",
+      "OTHER": "Otros"
+    },
+    "left": "{count, plural, =0 {Agotada} one {Queda # bolsa} other {Quedan # bolsas}}",
+    "soldOut": "Agotada",
+    "closed": "Cerrada",
+    "pickup": "Recogida: {start} – {end}",
+    "new": "Nuevo",
+    "openTitle": "Disponibles hoy",
+    "closedTitle": "Ya cerraron hoy",
+    "closedHint": "Vuelve mañana: estos comercios publican bolsas a diario.",
+    "count": "{count, plural, one {# bolsa} other {# bolsas}}",
+    "empty": "No hay bolsas con estos filtros.",
+    "emptyHint": "Prueba otra zona o categoría.",
+    "clearFilters": "Quitar filtros",
+    "myBusiness": "Mi negocio",
+    "notifications": "Notificaciones",
+    "demoNote": "Datos de demostración: comercios reales de Caracas usados como ejemplo. No son aliados de Sobrify.",
+    "nav": {
+      "explore": "Explorar",
+      "map": "Mapa",
+      "orders": "Pedidos",
+      "profile": "Perfil",
+      "soon": "Pronto"
+    }
   },
   "Auth": {
     "signIn": "Iniciar sesión",
@@ -183,5 +218,67 @@
   "NotFound": {
     "title": "No encontramos esta página",
     "home": "Ir al inicio"
+  },
+  "Bag": {
+    "back": "Volver",
+    "favorite": "Guardar en favoritos",
+    "new": "Comercio nuevo en Sobrify",
+    "surprise": "Bolsa sorpresa",
+    "value": "Valor real ~{value}",
+    "pickupToday": "Recogida hoy: {start} – {end}",
+    "pickupClosed": "La recogida de hoy ya cerró",
+    "payTitle": "Cómo pagar",
+    "pagoMovil": "Pago Móvil",
+    "zelle": "Zelle",
+    "usdCash": "Efectivo (USD) al recoger",
+    "allergens": "Alérgenos",
+    "atStore": "Al llegar",
+    "directions": "Cómo llegar",
+    "reserve": "Reservar bolsa sorpresa",
+    "reserveSoon": "Las reservas se activan en la próxima fase.",
+    "soldOut": "Agotada",
+    "closed": "Cerrada por hoy",
+    "rate": "Bs. a la tasa {rate}",
+    "savings": "Ahorras {percent}%",
+    "dietary": {
+      "VEGETARIAN": "Vegetariana",
+      "VEGAN": "Vegana",
+      "GLUTEN_FREE": "Sin gluten",
+      "LACTOSE_FREE": "Sin lactosa",
+      "HALAL": "Halal",
+      "KOSHER": "Kosher"
+    }
+  },
+  "MerchantToday": {
+    "title": "Hoy",
+    "greeting": "Hola, {name}",
+    "kpiBags": "Bolsas publicadas",
+    "kpiReserved": "Reservadas",
+    "kpiSold": "Vendidas",
+    "kpiPayments": "Pagos por verificar",
+    "kpiRevenue": "Ventas de hoy",
+    "dropsTitle": "Bolsas de hoy",
+    "noDrops": "No publicaste bolsas hoy.",
+    "progress": "{sold} vendidas · {reserved} reservadas · {left} libres",
+    "viewPublic": "Ver como cliente",
+    "status": {
+      "SCHEDULED": "Programada",
+      "LIVE": "En venta",
+      "SOLD_OUT": "Agotada",
+      "CLOSED": "Cerrada",
+      "CANCELLED": "Cancelada"
+    },
+    "validateTitle": "Validar recogida",
+    "validateHint": "Escribe el código del cliente o escanea su QR.",
+    "codePlaceholder": "Código de 6 caracteres",
+    "validate": "Validar",
+    "scan": "Escanear QR",
+    "validateSoon": "La validación de códigos se activa en la fase 5.",
+    "paymentsTitle": "Pagos por verificar",
+    "paymentsEmpty": "No hay pagos pendientes.",
+    "pickupsTitle": "Próximas recogidas",
+    "pickupsEmpty": "Nadie tiene recogidas pendientes todavía.",
+    "seeAll": "Ver todo",
+    "demoBanner": "Comercio de demostración: los datos son de ejemplo."
   }
 }
